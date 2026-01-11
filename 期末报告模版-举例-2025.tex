@@ -1,0 +1,106 @@
+﻿\documentclass[UTF8]{ctexart}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{a4paper, margin=2.5cm}
+
+\title{全景视频视口自适应传输方案研究进展}
+\author{Xxx（姓名）}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{center}
+(北京邮电大学国际学院，班级，学号) \\
+\href{mailto:xxx@bupt.edu.cn}{xxx@bupt.edu.cn} 邮箱，手机号码
+\end{center}
+
+\begin{abstract}
+全景视频由于其独特的沉浸式、交互式体验，受到广泛关注。全景视频无线传输所需的高带宽、低时延给现有网络传输系统带来了挑战。学者们提出视口自适应传输系统，可以有效缓解全景视频所带来的传输压力。其中，基于tile（瓦片）的视口自适应传输是当前的主流方案和研究热点。分析基于tile的视口自适应传输方案的研究现状和发展趋势，对该传输方案的两个重要模块，即视口预测与码率分配进行论述，从不同视角对相关领域的方法进行归纳总结。首先，基于全景视频传输框架，对相关技术进行阐明。其次，从主、客观两个维度分别介绍评估传输系统性能的用户体验质量的指标。而后，分别从视口预测、码率分配两方面进行归纳，系统梳理经典的研究方法。最后，基于当前研究现状讨论全景视频传输的未来发展趋势。
+\end{abstract}
+
+\noindent\textbf{关键词：} 全景视频；视口自适应传输；视口预测；码率分配；用户体验质量
+
+\section{引言/全文概述}
+随着相关领域技术和硬件设施的发展，全景视频，或称360度视频及虚拟现实 (Virtual Reality, VR) 视频也随之快速发展。“元宇宙”时代的到来，使得全景视频与工业生产、日常生活的联系越来越紧密。全景视频以其带来的沉浸式、交互式的体验，广受人们关注。虚拟现实与物联网、人工智能、大数据等技术的融合，催生了更多的产业与应用，促进VR生态的蓬勃发展。据研究报告数据显示，VR产业规模预计将以每年15\%的增速增长~\cite{ref1}，并在2029年，VR产业总产值预计达到2273.4亿美元~\cite{ref2}。
+
+然而，全景视频的高质量传输给现有的网络传输系统带来了一定挑战。本文基于当前全景视频的主流的传输方案，即基于tile的视口自适应传输方案，重点讲述该系统中两个重点模块，视口预测与码率分配。从不同的视角，对该领域的研究现状与发展进行归纳总结。具体来说，各部分章节内容安排如下：第一节介绍全景视频的传输框架，主要介绍全景视频从采集到播放，各环节涉及的相关技术；第二节介绍QoE评价指标，并从主观、客观两个维度分别介绍归纳整理。第三、第四节分别从不同视角归纳总结视口预测方法与码率分配算法的研究现状。第五节，对本文的研究内容进行总结，并对全景视频未来研究方向进行展望。
+
+Xxxx
+
+\section{全景视频传输框架}
+全景视频中，为了保障用户的沉浸式体验，需要传输高分辨率的视频，并且传输时延要控制在20ms范围内。
+
+\section{全景视频传输原理概述}
+MPEG (The Moving Picture Experts Group, 动态图像专家组) 在2015年发起了面向全景视频封装格式的标准化制定工作，由此产生了第一版全景视频标准，即全向媒体格式 (Omnidirectional Media Format, OMAF)。OMAF标准中阐明，全景视频从采集到播放，主要包括全景视频采集、拼接、映射、编码、传输、解码、渲染和播放等~\cite{ref11}。如图1所示。
+
+全景视频传输框架
+
+\section{全景视频传输方案}
+传统流媒体视频一般通过DASH (Dynamic Adaptive Streaming over HTTP)~\cite{ref24}协议进行传输，该协议是当前最流行的视频流传输协议之一。DASH根据网络带宽自适应的调节待传输视频序列的码率，从而保证用户在网络波动时也能享受到流畅地观看体验。DASH使用媒体描述文件(Media Presentation Description，MPD)描述服务器端存储的视频属性和分片信息~\cite{ref22}。其中，ABR (Adaptive Bitrate Streaming，自适应码率)是DASH协议中重要组成部分，通过对网络吞吐量及播放器缓存器状态的评估，决策出传输下一视频块的码率等级。
+
+\section{基于tile的视口自适应传输}
+
+\section{用户质量评估}
+根据定义，用户体验质量是客户对服务体验的满意度或烦恼度的度量，反映了视频传输系统下用户体验感受，常被用以评估传输系统的性能。
+
+\subsection{主观质量评估}
+用户体验质量，是一个主观的概念，受到人主观因素、系统因素和视频内容等的影响。全景视频中涉及人与内容的交互，主观评估可以更准确地反映用户的体验感好坏。
+
+\subsection{客观质量评估}
+传统2D视频中常用的客观评估指标同样可用以全景视频。常用的客观指标包括峰值信噪比(Peak Signal-to-Noise Ratio, PSNR)、结构相似度指数 (Structural Similarity Index, SSIM) 等。PSNR是最简单、最广泛使用的客观评价指标之一，SSIM~\cite{ref26}指标从图像组成的角度将结构信息定义为独立于亮度、对比度的，反映场景中物体结构的属性，并将失真建模为亮度、对比度和结构三个不同因素的组合。
+
+\section{视口预测}
+\subsection{视口预测概述}
+视口预测是自适应传输方案中的关键技术。由于全景视频的时延敏感特性，为了避免用户头部随意移动时，FoV区域出现黑块或者视频质量降低~\cite{ref35}，必须对视口区域提前进行预测，并把相应的视频区域预存在播放缓存中，从而保证用户能够流畅地观看视频。
+
+\subsection{视口预测研究现状}
+
+\section{未来发展与展望}
+全景视频以其独特的沉浸式体验，广受工业界与众多用户的追捧，但全景视频传输所需的高带宽、低时延特性阻碍了其深入普及。
+
+\subsection{增强QoE评估的完善度}
+全景视频的QoE评估，是全景视频流系统优化的前提和关键问题。
+
+\subsection{提高视口预测的准确性和鲁棒性}
+视口预测一直被视为视口自适应传输中关键技术，也是一直以来的研究热点。
+
+\subsection{优化码率分配算法的决策和训练过程}
+码率分配算法在自适应传输中，负责视频块的资源调度和码率分配。
+
+\section{结束语}
+全景视频独特的沉浸式特点使得全景视频有着广阔的应用前景，但其所需的高带宽、低时延给全景视频的传输带来了挑战。
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Grand View Research. Virtual reality market size, share and trends analysis report, 2022-2030[R], Market analysis report, 2022:1-6.
+\bibitem{ref2} Fortune Business Insights. Virtual reality global market analysis, insights and forecast, 2022-2029[R], Virtual Reality Market, 2022:11-13.
+\bibitem{ref3} Bao Y, Wu H, Zhang T, et al. Shooting a moving target: Motion-prediction-based transmission for 360-degree videos[C]//2016 IEEE International Conference on Big Data (Big Data). IEEE, 2016: 1161-1170.
+\bibitem{ref4} Xiao M, Wang S, Zhou C, et al. Miniview layout for bandwidth-efficient 360-degree video[C]//Proceedings of the 26th ACM international conference on Multimedia. 2018: 914-922.
+\bibitem{ref5} Biatek T, Hamidouche W, Cabarat P L, et al. Scalable video coding for backward-compatible 360° video delivery over broadcast networks[J]. IEEE Transactions on Broadcasting, 2019, 66(2): 322-332.
+\bibitem{ref6} Ozcinar C, Cabrera J, Smolic A. Visual attention-aware omnidirectional video streaming using optimal tiles for virtual reality[J]. IEEE Journal on Emerging and Selected Topics in Circuits and Systems, 2019, 9(1): 217-230.
+\bibitem{ref7} Yao R, Heath T, Davies A, et al. Oculus vr best practices guide[J]. Oculus VR, 2014, 4: 27-35.
+\bibitem{ref8} Park S, Bhattacharya A, Yang Z, et al. Mosaic: Advancing user quality of experience in 360-degree video streaming with machine learning[J]. IEEE Transactions on Network and Service Management, 2021, 18(1): 1000-1015.
+\bibitem{ref9} Nguyen T C, Yun J H. Predictive tile selection for 360-degree VR video streaming in bandwidth-limited networks[J]. IEEE Communications Letters, 2018, 22(9): 1858-1861.
+\bibitem{ref10} Hosseini M, Swaminathan V. Adaptive 360 VR video streaming: Divide and conquer[C]//2016 IEEE International Symposium on Multimedia (ISM). IEEE, 2016: 107-110.
+\bibitem{ref11} Hannuksela M M, Wang Y K, Hourunranta A. An overview of the OMAF standard for 360 video[C]//2019 Data compression conference (DCC). IEEE, 2019: 418-427.
+\bibitem{ref12} Yadav P K, Ooi W T. Tile rate allocation for 360-degree tiled adaptive video streaming[C]//Proceedings of the 28th ACM International Conference on Multimedia. 2020: 3724-3733.
+\bibitem{ref13} Mangiante S, Klas G, Navon A, et al. Vr is on the edge: How to deliver 360 videos in mobile networks[C]//Proceedings of the Workshop on Virtual Reality and Augmented Reality Network. 2017: 30-35.
+\bibitem{ref14} Salomon D. Transformations and projections in computer graphics[M]. London: Springer, 2006.
+\bibitem{ref15} Li L, Li Z, Budagavi M, et al. Projection based advanced motion model for cubic mapping for 360-degree video[C]//2017 IEEE International Conference on Image Processing (ICIP). IEEE, 2017: 1427-1431.
+\bibitem{ref16} VR/360 Video Truncated Square Pyramid Geometry for OMAF: ISO/IEC JTC1/SC29/WG11/M[S]. US: MPEG, 2016.
+\bibitem{ref17} 郭宗明, 班怡璇. 虚拟现实视频传输架构和关键技术[J]. ZTE TECHNOLOGY JOURNAL, 2017.
+\bibitem{ref18} Gómez D, Núñez J A, Fraile I, et al. TiCMP: A lightweight and efficient Tiled Cubemap projection strategy for Immersive Videos in Web-based players[C]//Proceedings of the 28th ACM SIGMM Workshop on Network and Operating Systems Support for Digital Audio and Video. 2018: 1-6.
+\bibitem{ref19} Pourazad M T, Doutre C, Azimi M, et al. HEVC: The new gold standard for video compression: How does HEVC compare with H.264/AVC?[J]. IEEE consumer electronics magazine, 2012, 1(3): 36-46.
+\bibitem{ref20} Bauermann I, Mielke M, Steinbach E. H.264 based coding of omnidirectional video[M]//Computer vision and graphics. Springer, Dordrecht, 2006: 209-215.
+\bibitem{ref21} Ye Y, Boyce J M, Hanhart P. Omnidirectional 360° video coding technology in responses to the joint call for proposals on video compression with capability beyond HEVC[J]. IEEE Transactions on Circuits and Systems for Video Technology, 2019, 30(5): 1241-1252.
+\bibitem{ref22} 叶成英, 李建微, 陈思喜. VR 全景视频传输研究进展[J]. 计算机应用研究, 2022.
+\bibitem{ref23} Almquist M, Almquist V, Krishnamoorthi V, et al. The prefetch aggressiveness tradeoff in 360 video streaming[C]//Proceedings of the 9th ACM Multimedia Systems Conference. 2018: 258-269.
+\bibitem{ref24} Sodagar I. The mpeg-dash standard for multimedia streaming over the internet[J]. IEEE multimedia, 2011, 18(4): 62-67.
+\bibitem{ref25} Mavlankar A, Girod B. Pre-fetching based on video analysis for interactive region-of-interest streaming of soccer sequences[C]//2009 16th IEEE International Conference on Image Processing (ICIP). IEEE, 2009: 3061-3064.
+\bibitem{ref26} Wang Z, Bovik A C, Sheikh H R, et al. Image quality assessment: from error visibility to structural similarity[J]. IEEE transactions on image processing, 2004, 13(4): 600-612.
+\bibitem{ref27} Bampis C G, Li Z, Bovik A C. Spatiotemporal feature integration and model fusion for full reference video quality assessment[J]. IEEE Transactions on Circuits and Systems for Video Technology, 2018, 29(8): 2256-2270.
+\bibitem{ref28} Skupin R, Sanchez Y, Wang Y K, et al. Standardization status of 360 degree video coding and delivery[C]//2017 IEEE Visual Communications and Image Processing (VCIP). IEEE, 2017: 1-4.
+\bibitem{ref29} Tran H T T, Ngoc N P, Bui C M, et al. An evaluation of quality metrics for 360 videos[C]//2017 ninth international conference on ubiquitous and future networks (ICUFN). IEEE, 2017: 7-11.
+\bibitem{ref30} Sun Y, Lu A, Yu L. Weighted-to-spherically-uniform quality.
+\end{thebibliography}
+
+\end{document}
